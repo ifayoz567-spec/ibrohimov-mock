@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <meta name="google-site-verification" content="VebtCOP03qBawkqE9kHQ8rru1ilYtdSjC3rbgxlT8cw" />
+  <title>IBROHIMOV MOCK — Akademik, Boshlang‘ich va Mental Arifmetika</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-sky-200 sticky top-0 z-30 no-print shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-sky-700 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">
+          IM
+        </div>
+        <div>
+          <div class="font-extrabold text-base tracking-wide text-slate-900">IBROHIMOV MOCK</div>
+          <div class="text-[11px] text-sky-700 font-semibold">Mock, Chop Etish, 1–4-Sinf va Mental Arifmetika</div>
+        </div>
+      </div>
+
+      <!-- Sahifalar: har biri alohida bo'shliq va chegara bilan ajratilgan -->
+      <nav aria-label="Bo‘limlar" class="flex flex-wrap items-center gap-2 bg-sky-50/90 px-3 py-2 rounded-2xl border border-sky-200">
+        <button type="button" id="sec-home" class="im-nav-pill-active">1. Bosh sahifa</button>
+        <button type="button" id="sec-test" class="im-nav-pill">2. Test & Mock</button>
+        <button type="button" id="sec-solver" class="im-nav-pill">3. 0 dan Yechuvchi</button>
+        <button type="button" id="sec-print" class="im-nav-pill">4. Chop etish</button>
+        <button type="button" id="sec-kids" class="im-nav-pill">5. 1–4-Sinf</button>
+        <button type="button" id="sec-mental" class="im-nav-pill">6. Mental</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="bg-sky-50 p-1 rounded-xl flex items-center gap-1 text-xs font-semibold border border-sky-200">
+          <button type="button" id="lang-uz" class="px-2.5 py-1 rounded-lg bg-sky-700 text-white">UZ</button>
+          <button type="button" id="lang-ru" class="px-2.5 py-1 rounded-lg text-sky-900 hover:bg-sky-100">RU</button>
+        </div>
+        <button type="button" id="apiBtn" class="text-xs bg-white hover:bg-sky-50 text-sky-900 border border-sky-200 px-3 py-1.5 rounded-xl font-bold">
+          API
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== 1-BO'LIM: BOSH SAHIFA ==================== -->
+    <section id="section-home" class="space-y-6 no-print">
+      <div class="im-surface rounded-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-sky-100 text-sky-900 border border-sky-200 px-2.5 py-0.5 rounded-md">
+            IBROHIMOV MOCK • KO‘P BO‘LIMLI TA’LIM PLATFORMASI
+          </span>
+          <h1 class="text-2xl font-extrabold text-slate-900">
+            Mock, 0 dan tushuntirish, 40+ savolli chop etish, 1–4-sinf va Mental arifmetika
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Kichik sinf o‘quvchilaridan tortib Mock va SAT tayyorlanuvchilarigacha barcha uchun qulay, toza va tartibli o‘quv maydoni.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button type="button" id="homeStartTestBtn" class="im-btn-primary text-xs font-bold px-4 py-3 rounded-xl shadow-xs">
+            Testni boshlash &rarr;
+          </button>
+          <button type="button" id="homeStartKidsBtn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xs">
+            1–4-Sinf
+          </button>
+          <button type="button" id="homeStartMentalBtn" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xs">
+            Mental Arifmetika
+          </button>
+        </div>
+      </div>
+
+      <!-- Kunlik maqsad -->
+      <div class="im-surface rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span class="text-slate-800">Kunlik mashq maqsadi (10 ta savol)</span>
+          <span id="dailyGoalText" class="text-sky-700 font-mono">0 / 10</span>
+        </div>
+        <div class="w-full h-2.5 bg-sky-100 rounded-full overflow-hidden border border-sky-200">
+          <div id="dailyGoalBar" class="h-full bg-sky-700 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Ko'rsatkichlar -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="im-surface rounded-2xl p-4">
+          <div class="text-xs text-sky-700 font-semibold">Umumiy ball</div>
+          <div id="homeScore" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="im-surface rounded-2xl p-4">
+          <div class="text-xs text-sky-700 font-semibold">Yechilgan savollar</div>
+          <div id="homeSolved" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="im-surface rounded-2xl p-4">
+          <div class="text-xs text-sky-700 font-semibold">Aniqlik darajasi</div>
+          <div id="homeAccuracy" class="text-2xl font-extrabold text-teal-700 mt-1">0%</div>
+        </div>
+        <div class="im-surface rounded-2xl p-4">
+          <div class="text-xs text-sky-700 font-semibold">Ketma-ket to‘g‘ri</div>
+          <div id="homeStreak" class="text-2xl font-extrabold text-sky-700 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Tezkor bo'lim kartalari -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="im-surface rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="text-xs font-bold uppercase text-sky-700">2–4-Bo‘lim</div>
+            <h2 class="text-base font-bold text-slate-900 mt-1">Mock, 0 dan Yechuvchi & Chop Etish</h2>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Imtihon testlari, 60s Blitz, qadam-baqadam yechuvchi hamda 40 savolli ixcham A/B varaqalar.
+            </p>
+          </div>
+          <button type="button" data-goto="print" class="goto-btn im-btn-secondary w-full py-2.5 text-xs font-bold rounded-xl">
+            Chop etish bo‘limiga o‘tish
+          </button>
+        </div>
+
+        <div class="im-surface rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="text-xs font-bold uppercase text-teal-700">5-Bo‘lim</div>
+            <h2 class="text-base font-bold text-slate-900 mt-1">1–4-Sinf Xilma-xil Misollar & Vazifa</h2>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Har safar yangilanadigan har xil ko‘rinishdagi misollar, bo‘sh kataklar, so‘zli masalalar va uyga vazifa.
+            </p>
+          </div>
+          <button type="button" data-goto="kids" class="goto-btn w-full py-2.5 text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 rounded-xl">
+            1–4-Sinfga o‘tish
+          </button>
+        </div>
+
+        <div class="im-surface rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="text-xs font-bold uppercase text-blue-700">6-Bo‘lim</div>
+            <h2 class="text-base font-bold text-slate-900 mt-1">Mental Arifmetika (Flesh-karta)</h2>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Faqat qo‘shish, ayirish yoki aralash rejimlar, takrorlanmaydigan kartalar va ovozli signal.
+            </p>
+          </div>
+          <button type="button" data-goto="mental" class="goto-btn im-btn-secondary w-full py-2.5 text-xs font-bold rounded-xl">
+            Mental bo‘limga o‘tish
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2-BO'LIM: TEST, BLITZ & MOCK ==================== -->
+    <section id="section-test" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 no-print">
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="im-surface rounded-2xl p-4 space-y-4">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-sky-700 mb-2">Fan yo‘nalishi</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" id="btn-math" class="py-2 px-2 rounded-xl text-xs font-bold bg-sky-700 text-white">Matematika</button>
+              <button type="button" id="btn-english" class="py-2 px-2 rounded-xl text-xs font-semibold bg-sky-50 text-sky-900 border border-sky-200">Ingliz tili</button>
+              <button type="button" id="btn-sat" class="py-2 px-2 rounded-xl text-xs font-semibold bg-sky-50 text-sky-900 border border-sky-200">SAT Prep</button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-sky-100">
+            <div class="text-[11px] font-bold uppercase text-sky-700 mb-2">Qiyinlik darajasi</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" id="lvl-easy" class="py-1.5 px-2 rounded-xl text-xs font-bold bg-sky-100 text-sky-900 border border-sky-300">Oson</button>
+              <button type="button" id="lvl-medium" class="py-1.5 px-2 rounded-xl text-xs font-medium bg-white text-slate-600 border border-sky-200">O‘rtacha</button>
+              <button type="button" id="lvl-hard" class="py-1.5 px-2 rounded-xl text-xs font-medium bg-white text-slate-600 border border-sky-200">Qiyin</button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-sky-100 flex flex-wrap items-center justify-between gap-1.5">
+            <select id="bulkCountSelect" class="bg-sky-50 border border-sky-200 rounded-xl px-2 py-1.5 text-xs font-semibold text-slate-800">
+              <option value="10">+10</option>
+              <option value="20">+20</option>
+              <option value="30" selected>+30</option>
+              <option value="40">+40</option>
+            </select>
+            <button type="button" id="generateBulkBtn" class="bg-sky-800 hover:bg-sky-900 text-white text-xs font-semibold px-2.5 py-1.5 rounded-xl">Qo‘shish</button>
+            <button type="button" id="blitzBtn" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-2.5 py-1.5 rounded-xl">60s Blitz</button>
+            <button type="button" id="mockBtn" class="im-btn-primary text-xs font-semibold px-2.5 py-1.5 rounded-xl">Mock</button>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between text-xs">
+            <button type="button" id="mistakesReviewBtn" class="text-rose-700 hover:underline font-semibold">
+              Xatolar (<span id="mistakesCountBadge">0</span>)
+            </button>
+            <button type="button" id="resetStatsBtn" class="text-slate-500 hover:text-rose-600 font-medium">Tozalash</button>
+          </div>
+        </div>
+
+        <div class="im-surface rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase text-sky-700">Savollar xaritasi</span>
+            <span id="navProgressText" class="text-xs font-mono font-bold text-slate-700">1 / 1</span>
+          </div>
+          <div id="questionGridNav" class="grid grid-cols-6 gap-1.5 max-h-40 overflow-y-auto"></div>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-8 space-y-4">
+        <div id="quizCard" class="im-surface rounded-2xl overflow-hidden">
+          <div class="px-5 py-3 bg-sky-50/80 border-b border-sky-200 flex items-center justify-between text-xs gap-2">
+            <div class="flex items-center gap-2">
+              <span id="modeBadge" class="font-bold uppercase text-[10px] bg-sky-700 text-white px-2 py-0.5 rounded-md">MASHQ</span>
+              <span id="questionCounter" class="font-bold text-slate-800">Savol 1</span>
+              <span id="levelBadge" class="font-semibold text-sky-700">Oson</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="flagQuestionBtn" class="text-[11px] font-semibold px-2 py-0.5 rounded-md border border-sky-200 bg-white text-sky-800">Belgilash</button>
+              <span id="timerBadge" class="hidden font-mono bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-md font-bold">00:00</span>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div id="topicIndicator" class="text-[11px] text-sky-700 font-semibold mb-1.5">Mavzu: Umumiy</div>
+            <h2 id="questionText" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-5">Savol yuklanmoqda...</h2>
+            <div id="optionsContainer" class="space-y-2.5"></div>
+            <div id="feedbackBox" class="hidden mt-5 p-4 rounded-xl text-xs sm:text-sm leading-relaxed whitespace-pre-line"></div>
+          </div>
+
+          <div class="px-6 py-3.5 bg-sky-50/70 border-t border-sky-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button type="button" id="prevQuestionBtn" class="text-xs font-semibold text-sky-900 bg-white hover:bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl">&larr; Oldingi</button>
+              <button type="button" id="explainZeroBtn" class="im-btn-secondary text-xs font-bold px-3.5 py-2 rounded-xl">0 dan tushuntirish</button>
+            </div>
+            <button type="button" id="nextQuestionBtn" class="im-btn-primary text-xs font-bold px-5 py-2 rounded-xl">Keyingi savol &rarr;</button>
+          </div>
+        </div>
+
+        <div id="resultCard" class="hidden im-surface p-6 rounded-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-sky-100 pb-3">
+            <h2 class="text-lg font-bold text-slate-900">Yakuniy Natija</h2>
+            <span id="gradeBadge" class="text-xs font-extrabold px-3 py-1 rounded-lg bg-sky-100 text-sky-900 border border-sky-200">DAROJA</span>
+          </div>
+          <p id="resultSummary" class="text-sm text-slate-700"></p>
+          <div class="flex gap-2.5">
+            <button type="button" id="exitMockBtn" class="im-btn-primary text-xs font-semibold px-4 py-2 rounded-xl">Mashqqa qaytish</button>
+            <button type="button" id="retryMockBtn" class="im-btn-secondary text-xs font-semibold px-4 py-2 rounded-xl">Qayta boshlash</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-BO'LIM: 0 DAN YECHUVCHI ==================== -->
+    <section id="section-solver" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 no-print">
+      <div class="lg:col-span-7 im-surface rounded-2xl flex flex-col min-h-[460px] overflow-hidden">
+        <div class="px-4 py-3 bg-sky-50 border-b border-sky-200 flex items-center justify-between">
+          <span id="aiModeStatus" class="text-xs font-bold text-slate-800">0 dan Yechuvchi</span>
+          <button type="button" id="ttsToggleBtn" class="text-xs font-semibold text-sky-900 bg-white border border-sky-200 px-2.5 py-1 rounded-lg">RU Ovoz: Yoqiq</button>
+        </div>
+
+        <div class="px-4 py-2.5 border-b border-sky-100 flex flex-wrap gap-1.5 bg-white">
+          <button type="button" class="sample-solve-btn text-xs bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-2.5 py-1 rounded-lg" data-expr="x^2 - 5x + 6 = 0">x² - 5x + 6 = 0</button>
+          <button type="button" class="sample-solve-btn text-xs bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-2.5 py-1 rounded-lg" data-expr="2*(3x + 4) - 10 = 18">2*(3x + 4) - 10 = 18</button>
+          <button type="button" class="sample-solve-btn text-xs bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-2.5 py-1 rounded-lg" data-expr="(45 + 15) / 3 * 2">(45 + 15) / 3 * 2</button>
+        </div>
+
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-2.5 text-xs sm:text-sm max-h-[320px]"></div>
+
+        <form id="chatForm" class="p-3 border-t border-sky-200 flex gap-2 bg-sky-50/70">
+          <input id="chatInput" type="text" placeholder="Misol yoki tenglama yozing..."
+            class="flex-1 bg-white border border-sky-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-sky-600" />
+          <button type="submit" class="im-btn-primary px-4 py-2 rounded-xl text-xs font-bold">Yechish</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-5 space-y-4">
+        <div class="im-surface rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800">Qoralama doska</span>
+            <button type="button" id="clearScratchBtn" class="text-xs text-rose-600 hover:underline font-medium">Tozalash</button>
+          </div>
+          <textarea id="scratchpadArea" rows="6" placeholder="Hisob-kitob uchun qoralama..."
+            class="w-full border border-sky-200 rounded-xl p-2.5 text-xs font-mono bg-sky-50/50 focus:outline-none focus:border-sky-600 resize-none"></textarea>
+        </div>
+
+        <div class="im-surface rounded-2xl p-4 space-y-2 text-xs">
+          <div class="font-bold text-slate-800">Asosiy formulalar</div>
+          <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 font-mono text-slate-700 space-y-1">
+            <div>ax² + bx + c = 0  |  D = b² - 4ac</div>
+            <div>aₙ = a₁ + (n - 1)·d</div>
+            <div>S = a·b  |  P = 2(a + b)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4-BO'LIM: CHOP ETISH ==================== -->
+    <section id="section-print" class="hidden space-y-5">
+      <div class="im-surface rounded-2xl p-5 no-print space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 pb-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Nazorat Varaqasi Konstruktori</h2>
+            <p class="text-xs text-slate-500">Daraja yorliqsiz • A va B variant • 40+ savolda 1 varaqqa ixcham</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="quick40Btn" class="im-btn-secondary px-3 py-1.5 text-xs font-bold rounded-xl">1 Varaqqa 40 ta</button>
+            <button type="button" id="variantABtn" class="px-3 py-1.5 text-xs font-bold bg-sky-700 text-white rounded-xl">A Variant</button>
+            <button type="button" id="variantBBtn" class="im-btn-secondary px-3 py-1.5 text-xs font-bold rounded-xl">B Variant</button>
+            <button type="button" id="toggleKeyBtn" class="px-3 py-1.5 text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl">Kalit: Yoqiq</button>
+            <button type="button" id="excelBtn" class="px-3 py-1.5 text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-300 rounded-xl">Excel (.CSV)</button>
+            <button type="button" id="doPrintBtn" class="im-btn-primary px-4 py-1.5 text-xs font-bold rounded-xl">Chop etish</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-sky-50/70 p-3.5 rounded-xl border border-sky-200 items-end">
+          <div class="sm:col-span-3">
+            <label for="orgNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Markaz / Maktab nomi</label>
+            <input id="orgNameInput" type="text" placeholder="Masalan: 15-maktab / IBROHIMOV"
+              class="w-full bg-white border border-sky-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-sky-600" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="customPrintCountInput" class="block text-xs font-semibold text-slate-700 mb-1">Savollar soni</label>
+            <input id="customPrintCountInput" type="number" min="1" max="150" placeholder="40"
+              class="w-full bg-white border border-sky-200 rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-sky-600" />
+          </div>
+          <div class="sm:col-span-5">
+            <label for="customTopicInput" class="block text-xs font-semibold text-slate-700 mb-1">Mavzular (vergul bilan)</label>
+            <input id="customTopicInput" type="text" placeholder="Masalan: kvadrat tenglama, foiz, progressiya..."
+              class="w-full bg-white border border-sky-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-sky-600" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="button" id="buildCustomSheetBtn" class="im-btn-primary w-full py-1.5 px-3 text-xs font-bold rounded-xl">Tuzib berish</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-sky-800 font-semibold">Mavzular:</span>
+          <button type="button" class="topic-chip px-2.5 py-0.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200" data-topic="kvadrat tenglama">+ kvadrat tenglama</button>
+          <button type="button" class="topic-chip px-2.5 py-0.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200" data-topic="foiz">+ foiz</button>
+          <button type="button" class="topic-chip px-2.5 py-0.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200" data-topic="progressiya">+ progressiya</button>
+          <button type="button" class="topic-chip px-2.5 py-0.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200" data-topic="tenglamalar sistemasi">+ sistema</button>
+          <button type="button" class="topic-chip px-2.5 py-0.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200" data-topic="yuza">+ yuza</button>
+          <button type="button" id="clearTopicsBtn" class="px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">Tozalash</button>
+        </div>
+      </div>
+
+      <div id="printableContent" class="im-surface rounded-2xl p-6 space-y-4 text-sm text-slate-900"></div>
+    </section>
+
+    <!-- ==================== 5-BO'LIM: 1–4-SINF & UYGA VAZIFA ==================== -->
+    <section id="section-kids" class="hidden space-y-6">
+      <div class="im-surface rounded-2xl p-5 no-print space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">1–4-Sinf Boshlang‘ich Bo‘limi & Uyga Vazifa</h2>
+            <p class="text-xs text-slate-500">Har bir sinfda har xil ko‘rinishdagi misollar, yangi to‘plam olish va ustoz uyga vazifasi</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex items-center gap-1 bg-sky-50 p-1 rounded-xl border border-sky-200 text-xs font-bold">
+              <button type="button" data-grade="1" class="grade-tab px-3 py-1.5 rounded-lg bg-sky-700 text-white">1-Sinf</button>
+              <button type="button" data-grade="2" class="grade-tab px-3 py-1.5 rounded-lg text-sky-900 hover:bg-white">2-Sinf</button>
+              <button type="button" data-grade="3" class="grade-tab px-3 py-1.5 rounded-lg text-sky-900 hover:bg-white">3-Sinf</button>
+              <button type="button" data-grade="4" class="grade-tab px-3 py-1.5 rounded-lg text-sky-900 hover:bg-white">4-Sinf</button>
+            </div>
+            <button type="button" id="kidsNewSetBtn" class="im-btn-secondary px-3 py-1.5 text-xs font-bold rounded-xl">
+              Yangi misollar
+            </button>
+            <button type="button" id="kidsAdd5Btn" class="im-btn-primary px-3 py-1.5 text-xs font-bold rounded-xl">
+              +5 misol
+            </button>
+          </div>
+        </div>
+
+        <div class="im-surface-soft rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase text-sky-900">Ustoz uchun: Uyga vazifa topshirig‘i</span>
+            <span id="homeworkStatusBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white border border-sky-200 text-slate-700">
+              Holat: Hali topshirilmagan
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-5">
+              <label for="hwTitleInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Vazifa nomi (ustoz yozadi)</label>
+              <input id="hwTitleInput" type="text" placeholder="Masalan: 1-sinf qo‘shish, bo‘sh katak va masalalar"
+                class="w-full bg-white border border-sky-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-sky-600" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="hwCountSelect" class="block text-[11px] font-semibold text-slate-700 mb-1">Savollar soni</label>
+              <select id="hwCountSelect" class="w-full bg-white border border-sky-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold">
+                <option value="5">5 ta misol</option>
+                <option value="8" selected>8 ta misol</option>
+                <option value="12">12 ta misol</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4 flex gap-2">
+              <button type="button" id="assignHwBtn" class="im-btn-primary flex-1 text-xs font-bold py-1.5 px-3 rounded-xl">
+                Uyga vazifa berish
+              </button>
+              <button type="button" id="printHwBtn" class="im-btn-secondary text-xs font-semibold py-1.5 px-3 rounded-xl">
+                Chop etish
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="kidsQuizBox" class="im-surface rounded-2xl p-6 space-y-5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 pb-3">
+          <div>
+            <span id="kidsGradeLabel" class="text-xs font-extrabold uppercase text-sky-700">1-SINF</span>
+            <span id="kidsKindBadge" class="ml-2 text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-900 border border-sky-200">Misol</span>
+            <span id="kidsHwBanner" class="ml-2 text-xs font-semibold text-teal-700"></span>
+          </div>
+          <div class="text-xs font-mono font-bold text-slate-700">
+            Misol: <span id="kidsProgressText">1 / 8</span> • Ball: <span id="kidsScoreText">0</span>
+          </div>
+        </div>
+
+        <h3 id="kidsQuestionText" class="text-xl font-bold text-slate-900">Misol yuklanmoqda...</h3>
+        <div id="kidsOptionsBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="kidsFeedbackBox" class="hidden p-3.5 rounded-xl text-sm font-medium whitespace-pre-line"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-sky-100">
+          <button type="button" id="kidsPrevBtn" class="im-btn-secondary px-4 py-2 text-xs font-semibold rounded-xl">&larr; Oldingi</button>
+          <button type="button" id="kidsNextBtn" class="im-btn-primary px-5 py-2 text-xs font-bold rounded-xl">Keyingi misol &rarr;</button>
+        </div>
+      </div>
+
+      <div id="kidsPrintSheet" class="hidden im-surface rounded-2xl p-6 space-y-3 text-sm text-slate-900"></div>
+    </section>
+
+    <!-- ==================== 6-BO'LIM: MENTAL ARIFMETIKA (FLESH-KARTA) ==================== -->
+    <section id="section-mental" class="hidden space-y-6 no-print">
+      <div class="im-surface rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Mental Arifmetika — Flesh-karta Mashqi</h2>
+            <p class="text-xs text-slate-500">Faqat qo‘shish, ayirish yoki aralash rejim • Ketma-ket sonlar bir xil takrorlanmaydi</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="mentalTickBtn" class="im-btn-secondary px-3 py-1 rounded-lg text-xs font-bold">
+              Signal: Yoqiq
+            </button>
+            <span class="text-xs font-mono font-bold text-sky-700">
+              Seriya: <span id="mentalStreakText">0</span> • Ball: <span id="mentalScoreText">0</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-sky-50/70 p-4 rounded-xl border border-sky-200 text-xs">
+          <div>
+            <label for="mentalOpModeSelect" class="block font-semibold text-slate-700 mb-1">Amal rejimi</label>
+            <select id="mentalOpModeSelect" class="w-full bg-white border border-sky-200 rounded-xl px-3 py-2 font-semibold">
+              <option value="mixed" selected>Aralash (+ / -)</option>
+              <option value="add">Faqat qo‘shish (+)</option>
+              <option value="sub">Faqat ayirish (-)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mentalDigitsSelect" class="block font-semibold text-slate-700 mb-1">Sonlar xonasi</label>
+            <select id="mentalDigitsSelect" class="w-full bg-white border border-sky-200 rounded-xl px-3 py-2 font-semibold">
+              <option value="1" selected>1-xonali (1–9)</option>
+              <option value="2">2-xonali (10–45)</option>
+              <option value="3">3-xonali (100–350)</option>
+              <option value="mixed">Aralash (1–3 xonali)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mentalStepsSelect" class="block font-semibold text-slate-700 mb-1">Ketma-ket sonlar soni</label>
+            <select id="mentalStepsSelect" class="w-full bg-white border border-sky-200 rounded-xl px-3 py-2 font-semibold">
+              <option value="4">4 ta son</option>
+              <option value="5" selected>5 ta son</option>
+              <option value="7">7 ta son</option>
+              <option value="10">10 ta son</option>
+            </select>
+          </div>
+          <div>
+            <label for="mentalSpeedSelect" class="block font-semibold text-slate-700 mb-1">Tezlik (flesh-karta)</label>
+            <select id="mentalSpeedSelect" class="w-full bg-white border border-sky-200 rounded-xl px-3 py-2 font-semibold">
+              <option value="1050">Sekin (1.05s)</option>
+              <option value="720" selected>O‘rtacha (0.72s)</option>
+              <option value="480">Tez (0.48s)</option>
+              <option value="350">Turbo (0.35s)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-sky-50 border-2 border-sky-200 text-sky-950 rounded-2xl p-8 text-center space-y-4">
+          <div id="mentalStatusLabel" class="text-xs uppercase tracking-widest text-sky-700 font-bold">
+            TAYYOR — BOSHLASH UCHUN TUGMANI BOSING
+          </div>
+          <div id="mentalFlashDisplay" class="text-5xl sm:text-6xl font-extrabold font-mono text-sky-900 min-h-[80px] flex items-center justify-center">
+            = ?
+          </div>
+          <div id="mentalSequenceHint" class="text-xs text-sky-700 font-mono min-h-[18px]"></div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" id="startMentalBtn" class="im-btn-primary text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow-xs">
+              Flesh-kartani boshlash
+            </button>
+            <button type="button" id="replayMentalBtn" class="im-btn-secondary text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl">
+              Qayta ko‘rsatish
+            </button>
+          </div>
+        </div>
+
+        <form id="mentalAnswerForm" class="flex flex-wrap items-center gap-3">
+          <input id="mentalAnswerInput" type="number" placeholder="Ichda hisoblagan javobingiz..."
+            class="flex-1 min-w-[200px] border border-sky-200 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:border-sky-600" />
+          <button type="submit" class="im-btn-primary text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl">
+            Tekshirish
+          </button>
+        </form>
+
+        <div id="mentalFeedbackBox" class="hidden p-4 rounded-xl text-sm font-medium whitespace-pre-line"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- API modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-2xs z-50 flex items-center justify-center p-4 no-print">
+    <div class="im-surface rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-sky-100 pb-2.5">
+        <h3 class="font-bold text-base text-slate-900">Gemini API Sozlamasi</h3>
+        <button type="button" id="closeSettingsBtn" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600">
+        Gemini API kalitini kiritsangiz, erkin savollar va murakkab matnli masalalarga ham javob beradi. Kalitsiz ham ichki yechuvchi ishlaydi.
+      </p>
+      <input id="apiKeyInput" type="password" placeholder="AIzaSy..."
+        class="w-full border border-sky-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-sky-600" />
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancelSettingsBtn" class="px-3.5 py-2 text-xs font-semibold text-slate-600">Yopish</button>
+        <button type="button" id="saveSettingsBtn" class="im-btn-primary px-4 py-2 text-xs font-bold rounded-xl">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const BRAND_NAME = "IBROHIMOV MOCK";
+      const DAILY_GOAL = 10;
+
+      const subjectLabels = {
+        uz: { math: "Matematika", english: "Ingliz tili", sat: "SAT Prep" },
+        ru: { math: "Математика", english: "Английский", sat: "SAT Prep" }
+      };
+
+      const levelLabels = {
+        uz: { easy: "Oson", medium: "O‘rtacha", hard: "Qiyin" },
+        ru: { easy: "Лёгкий", medium: "Средний", hard: "Сложный" }
+      };
+
+      const questionBank = {
+        uz: {
+          math: {
+            easy: [{ level: "easy", topic: "Chiziqli tenglama", q: "Agar 4x - 5 = 19 bo‘lsa, x nechaga teng?", options: ["4", "6", "7", "8"], answer: 1, explain: "1-qadam: 4x = 24.\n2-qadam: x = 6." }],
+            medium: [{ level: "medium", topic: "Kvadrat tenglama", q: "x² - 7x + 12 = 0 tenglamaning ildizlari yig‘indisini toping.", options: ["5", "7", "12", "-7"], answer: 1, explain: "1-qadam: Viyet bo‘yicha x₁ + x₂ = -b.\n2-qadam: 7." }],
+            hard: [{ level: "hard", topic: "Logarifm va daraja", q: "Agar log₂(x - 1) + log₂(x + 1) = 3 bo‘lsa, x nechaga teng? (x > 1)", options: ["2", "3", "4", "5"], answer: 1, explain: "1-qadam: x² - 1 = 8.\n2-qadam: x = 3." }]
+          },
+          english: {
+            easy: [{ level: "easy", topic: "Present Simple", q: "They ___ in Tashkent every day.", options: ["work", "works", "working", "worked"], answer: 0, explain: "1-qadam: Present Simple.\n2-qadam: work." }],
+            medium: [{ level: "medium", topic: "Second Conditional", q: "If I ___ more time, I would learn another language.", options: ["have", "had", "will have", "would have"], answer: 1, explain: "1-qadam: Second Conditional.\n2-qadam: had." }],
+            hard: [{ level: "hard", topic: "Inversion", q: "Hardly ___ the station when the train departed.", options: ["had we reached", "we had reached", "we reached", "did we reached"], answer: 0, explain: "1-qadam: Inversion.\n2-qadam: had we reached." }]
+          },
+          sat: {
+            easy: [{ level: "easy", topic: "Linear Equations", q: "SAT Math: If 3(x + 2) = 21, what is x + 2?", options: ["5", "7", "9", "18"], answer: 1, explain: "1-qadam: 21 / 3 = 7." }],
+            medium: [{ level: "medium", topic: "Circle Equations", q: "SAT Math: (x - 3)² + (y + 4)² = 25. Radius?", options: ["3", "4", "5", "25"], answer: 2, explain: "1-qadam: r² = 25 => r = 5." }],
+            hard: [{ level: "hard", topic: "Discriminant", q: "SAT Math: 2x² - kx + 8 = 0 has one real root. k = ?", options: ["4", "6", "8", "16"], answer: 2, explain: "1-qadam: D = k² - 64 = 0 => k = 8." }]
+          }
+        },
+        ru: {
+          math: {
+            easy: [{ level: "easy", topic: "Линейное уравнение", q: "Если 4x - 5 = 19, чему равен x?", options: ["4", "6", "7", "8"], answer: 1, explain: "1-й шаг: 4x = 24.\n2-й шаг: x = 6." }],
+            medium: [{ level: "medium", topic: "Квадратное уравнение", q: "Найдите сумму корней уравнения x² - 7x + 12 = 0.", options: ["5", "7", "12", "-7"], answer: 1, explain: "1-й шаг: по теореме Виета x₁ + x₂ = 7." }],
+            hard: [{ level: "hard", topic: "Логарифмы", q: "Решите: log₂(x - 1) + log₂(x + 1) = 3 (x > 1).", options: ["2", "3", "4", "5"], answer: 1, explain: "1-й шаг: x² - 1 = 8.\n2-й шаг: x = 3." }]
+          },
+          english: {
+            easy: [{ level: "easy", topic: "Present Simple", q: "They ___ in Tashkent every day.", options: ["work", "works", "working", "worked"], answer: 0, explain: "1-й шаг: Present Simple.\n2-й шаг: work." }],
+            medium: [{ level: "medium", topic: "Conditional", q: "If I ___ more time, I would travel.", options: ["have", "had", "will have", "would have"], answer: 1, explain: "1-й шаг: Second Conditional.\n2-й шаг: had." }],
+            hard: [{ level: "hard", topic: "Inversion", q: "Hardly ___ the station when it rained.", options: ["had we reached", "we had reached", "we reached", "did we reached"], answer: 0, explain: "1-й шаг: инверсия.\n2-й шаг: had we reached." }]
+          },
+          sat: {
+            easy: [{ level: "easy", topic: "Linear Equations", q: "SAT Math: If 3(x + 2) = 21, x + 2 = ?", options: ["5", "7", "9", "18"], answer: 1, explain: "1-й шаг: 21 / 3 = 7." }],
+            medium: [{ level: "medium", topic: "Circle Equations", q: "SAT Math: (x - 3)² + (y + 4)² = 25, radius?", options: ["3", "4", "5", "25"], answer: 2, explain: "1-й шаг: r² = 25 => r = 5." }],
+            hard: [{ level: "hard", topic: "Discriminant", q: "SAT Math: 2x² - kx + 8 = 0 one root => k?", options: ["4", "6", "8", "16"], answer: 2, explain: "1-й шаг: D = 0 => k = 8." }]
+          }
+        }
+      };
+
+      let currentSection = "home";
+      let currentLang = localStorage.getItem("ibrohimov_mock_lang") || "uz";
+      let currentSubject = "math";
+      let currentLevel = "easy";
+      let currentIndex = 0;
+
+      let score = parseInt(localStorage.getItem("ibrohimov_mock_score") || "0", 10) || 0;
+      let solvedCount = parseInt(localStorage.getItem("ibrohimov_mock_solved") || "0", 10) || 0;
+      let correctCount = parseInt(localStorage.getItem("ibrohimov_mock_correct") || "0", 10) || 0;
+      let currentStreak = 0;
+
+      let speechEnabled = true;
+      let geminiApiKey = localStorage.getItem("smartmock_gemini_key") || "";
+      let uniqueSeed = Math.floor(1000 + Math.random() * 8000);
+
+      const answerHistory = {};
+      const flaggedQuestions = {};
+      const mistakesList = [];
+      let isMistakesReviewMode = false;
+
+      let currentPrintSheet = [];
+      let currentPrintSummary = "";
+      let currentVariantLabel = "A";
+      let currentVariantCode = "IM-A-101";
+      let showPrintAnswerKey = true;
+      let isCompactSheet = false;
+
+      let modeType = "practice";
+      let modeQuestions = [];
+      let modeIndex = 0;
+      let modeCorrectCount = 0;
+      let timerSeconds = 0;
+      let timerInterval = null;
+
+      let currentGrade = 1;
+      let kidsQuestions = [];
+      let kidsIndex = 0;
+      let kidsScore = 0;
+      const kidsAnswered = {};
+      let activeHomework = null;
+      let hwStartTime = 0;
+
+      let mentalFlashTimer = null;
+      let mentalExpectedAnswer = null;
+      let mentalSequenceText = "";
+      let lastMentalCards = [];
+      let mentalScore = 0;
+      let mentalStreak = 0;
+      let mentalSoundEnabled = true;
+      let audioCtx = null;
+
+      function playTickSound() {
+        if (!mentalSoundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(760, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.055);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.06);
+        } catch (e) {}
+      }
+
+      function switchSection(sec) {
+        currentSection = sec;
+        const map = {
+          home: "section-home",
+          test: "section-test",
+          solver: "section-solver",
+          print: "section-print",
+          kids: "section-kids",
+          mental: "section-mental"
+        };
+        Object.keys(map).forEach((k) => {
+          const el = document.getElementById(map[k]);
+          const navBtn = document.getElementById("sec-" + k);
+          if (k === sec) {
+            el.classList.remove("hidden");
+            if (k === "test" || k === "solver") el.classList.add("grid");
+            navBtn.className = "im-nav-pill-active";
+          } else {
+            el.classList.add("hidden");
+            el.classList.remove("grid");
+            navBtn.className = "im-nav-pill";
+          }
+        });
+
+        document.getElementById("kidsPrintSheet").classList.add("hidden");
+        if (sec === "test") renderQuestion();
+        if (sec === "print" && currentPrintSheet.length === 0) applyPrintCount(40, "A");
+        if (sec === "kids" && kidsQuestions.length === 0) buildKidsQuestions(currentGrade, 8, "", false);
+      }
+
+      function persistStats() {
+        localStorage.setItem("ibrohimov_mock_score", String(score));
+        localStorage.setItem("ibrohimov_mock_solved", String(solvedCount));
+        localStorage.setItem("ibrohimov_mock_correct", String(correctCount));
+        localStorage.setItem("ibrohimov_mock_lang", currentLang);
+      }
+
+      function updateStatsUI() {
+        const acc = solvedCount === 0 ? 0 : Math.round((correctCount / solvedCount) * 100);
+        document.getElementById("homeScore").textContent = String(score);
+        document.getElementById("homeSolved").textContent = String(solvedCount);
+        document.getElementById("homeAccuracy").textContent = acc + "%";
+        document.getElementById("homeStreak").textContent = String(currentStreak);
+        document.getElementById("mistakesCountBadge").textContent = String(mistakesList.length);
+        document.getElementById("aiModeStatus").textContent = geminiApiKey ? "0 dan Yechuvchi (Gemini AI)" : "0 dan Yechuvchi (Ichki yechuvchi)";
+
+        const goalDone = Math.min(DAILY_GOAL, solvedCount % (DAILY_GOAL + 1) || (solvedCount >= DAILY_GOAL ? DAILY_GOAL : solvedCount));
+        const pctGoal = Math.min(100, Math.round((goalDone / DAILY_GOAL) * 100));
+        document.getElementById("dailyGoalText").textContent = `${goalDone} / ${DAILY_GOAL}`;
+        document.getElementById("dailyGoalBar").style.width = pctGoal + "%";
+      }
+
+      function updateControlStyles() {
+        ["math", "english", "sat"].forEach((subj) => {
+          const btn = document.getElementById("btn-" + subj);
+          btn.className = subj === currentSubject
+            ? "py-2 px-2 rounded-xl text-xs font-bold bg-sky-700 text-white"
+            : "py-2 px-2 rounded-xl text-xs font-semibold bg-sky-50 text-sky-900 border border-sky-200";
+        });
+
+        ["easy", "medium", "hard"].forEach((lvl) => {
+          const btn = document.getElementById("lvl-" + lvl);
+          btn.className = lvl === currentLevel
+            ? "py-1.5 px-2 rounded-xl text-xs font-bold bg-sky-100 text-sky-900 border border-sky-300"
+            : "py-1.5 px-2 rounded-xl text-xs font-medium bg-white text-slate-600 border border-sky-200";
+        });
+      }
+
+      function addChatMessage(sender, text) {
+        const box = document.getElementById("chatMessages");
+        const div = document.createElement("div");
+        div.className = sender === "user"
+          ? "bg-sky-700 text-white p-3 rounded-xl ml-8 whitespace-pre-line"
+          : "bg-sky-50 border border-sky-200 text-slate-800 p-3 rounded-xl mr-4 whitespace-pre-line";
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function speakText(text) {
+        if (!speechEnabled || currentLang !== "ru" || !("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ru-RU";
+        window.speechSynthesis.speak(utter);
+      }
+
+      function getHistoryKey() {
+        if (modeType !== "practice") return `${modeType}_${modeIndex}`;
+        if (isMistakesReviewMode) return `mistake_${currentIndex}`;
+        return `${currentLang}_${currentSubject}_${currentLevel}_${currentIndex}`;
+      }
+
+      function getActiveList() {
+        if (isMistakesReviewMode && mistakesList.length > 0) return mistakesList;
+        return questionBank[currentLang][currentSubject][currentLevel];
+      }
+
+      function getActiveQuestion() {
+        if (modeType !== "practice") return modeQuestions[modeIndex % modeQuestions.length];
+        const list = getActiveList();
+        return list[currentIndex % list.length];
+      }
+
+      function renderQuestionGridNavigator() {
+        const grid = document.getElementById("questionGridNav");
+        grid.innerHTML = "";
+        const total = modeType !== "practice" ? modeQuestions.length : getActiveList().length;
+        const activeIdx = modeType !== "practice" ? modeIndex : currentIndex;
+        document.getElementById("navProgressText").textContent = `${activeIdx + 1} / ${total}`;
+
+        for (let i = 0; i < total; i++) {
+          const key = modeType !== "practice"
+            ? `${modeType}_${i}`
+            : isMistakesReviewMode
+            ? `mistake_${i}`
+            : `${currentLang}_${currentSubject}_${currentLevel}_${i}`;
+          const hist = answerHistory[key];
+          const isFlagged = !!flaggedQuestions[key];
+
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.textContent = String(i + 1);
+
+          let cls = "h-7 rounded-lg text-[11px] font-bold border ";
+          if (i === activeIdx) cls += "ring-2 ring-sky-600 ";
+          if (hist) cls += hist.isCorrect ? "bg-teal-600 text-white border-teal-700" : "bg-rose-600 text-white border-rose-700";
+          else if (isFlagged) cls += "bg-amber-400 text-slate-950 border-amber-500";
+          else cls += "bg-sky-50 text-sky-900 border-sky-200";
+
+          cell.className = cls;
+          cell.addEventListener("click", () => {
+            if (modeType !== "practice") modeIndex = i;
+            else currentIndex = i;
+            renderQuestion();
+          });
+          grid.appendChild(cell);
+        }
+      }
+
+      function resolveTopicKey(topicStr, subject, level, idxNum) {
+        const raw = (topicStr || "").trim().toLowerCase();
+        if (!raw) {
+          if (subject === "english") return ["present_simple", "past_simple", "present_perfect", "conditional"][idxNum % 4];
+          if (level === "easy") return ["linear", "percent", "area_perimeter"][idxNum % 3];
+          return ["quadratic", "progression", "system"][idxNum % 3];
+        }
+        if (raw.includes("kvadrat") || raw.includes("viyet") || raw.includes("diskriminant")) return "quadratic";
+        if (raw.includes("foiz") || raw.includes("%")) return "percent";
+        if (raw.includes("progressiya")) return "progression";
+        if (raw.includes("sistema") || raw.includes("tenglamalar")) return "system";
+        if (raw.includes("yuza") || raw.includes("perimetr")) return "area_perimeter";
+        if (raw.includes("conditional")) return "conditional";
+        if (raw.includes("past")) return "past_simple";
+        if (raw.includes("perfect")) return "present_perfect";
+        return "linear";
+      }
+
+      function createSingleGeneratedProblem(subject, level, lang, idxNum, topicItem, variantOffset) {
+        const vOff = variantOffset || 0;
+        uniqueSeed += 11 + vOff * 5;
+        const v = (uniqueSeed + idxNum) % 2;
+        const rand = (min, max) => min + ((uniqueSeed * 13 + idxNum * 17 + vOff * 7) % (max - min + 1));
+
+        const makeOptions = (correctVal) => {
+          const base = Number(correctVal);
+          const set = new Set([String(correctVal)]);
+          const diffs = [2, -2, 5];
+          for (let i = 0; i < diffs.length && set.size < 4; i++) {
+            const cand = base + diffs[i];
+            if (!Number.isNaN(cand) && cand !== base) set.add(String(cand));
+          }
+          while (set.size < 4) set.add(String(base + set.size + 3));
+          const arr = Array.from(set);
+          const shift = (uniqueSeed + vOff) % 4;
+          for (let s = 0; s < shift; s++) arr.push(arr.shift());
+          return { options: arr, answer: arr.indexOf(String(correctVal)) };
+        };
+
+        const key = resolveTopicKey(topicItem, subject, level, idxNum + vOff);
+        const topicName = topicItem && topicItem.trim() ? topicItem.trim() : levelLabels[lang][level];
+
+        if (key === "quadratic") {
+          const r1 = rand(2, 6) + (idxNum % 3);
+          const r2 = rand(3, 8);
+          const sum = r1 + r2;
+          const prod = r1 * r2;
+          const opt = makeOptions(sum);
+          return {
+            level, topic: topicName,
+            q: lang === "uz" ? `x² - ${sum}x + ${prod} = 0 ildizlari yig‘indisi?` : `Сумма корней x² - ${sum}x + ${prod} = 0?`,
+            options: opt.options, answer: opt.answer,
+            explain: `1-qadam: ${prod} = ${r1} × ${r2}.\n2-qadam: ${r1} + ${r2} = ${sum}.`
+          };
+        }
+
+        if (key === "percent") {
+          const pct = [10, 20, 25, 50][(uniqueSeed + idxNum + vOff) % 4];
+          const base = (rand(4, 15) + (idxNum % 5)) * 10;
+          const ans = (base * pct) / 100;
+          const opt = makeOptions(ans);
+          return {
+            level, topic: topicName,
+            q: lang === "uz" ? `${base} ning ${pct}% i nechaga teng?` : `Сколько составляет ${pct}% от ${base}?`,
+            options: opt.options, answer: opt.answer,
+            explain: `1-qadam: ${pct}% = ${pct / 100}.\n2-qadam: ${base} × ${pct / 100} = ${ans}.`
+          };
+        }
+
+        if (key === "progression") {
+          const a1 = rand(2, 8) + (idxNum % 3);
+          const d = rand(2, 5);
+          const n = rand(5, 9);
+          const ans = a1 + (n - 1) * d;
+          const opt = makeOptions(ans);
+          return {
+            level, topic: topicName,
+            q: lang === "uz" ? `a₁ = ${a1}, d = ${d}. a₍${n}₎ = ?` : `a₁ = ${a1}, d = ${d}. Найти a₍${n}₎.`,
+            options: opt.options, answer: opt.answer,
+            explain: `1-qadam: ${a1} + (${n} - 1)·${d}.\n2-qadam: ${ans}.`
+          };
+        }
+
+        if (key === "system") {
+          const xVal = rand(3, 9) + (idxNum % 3);
+          const yVal = rand(2, 7);
+          const opt = makeOptions(xVal);
+          return {
+            level, topic: topicName,
+            q: lang === "uz" ? `x + y = ${xVal + yVal}, x - y = ${xVal - yVal}. x = ?` : `x + y = ${xVal + yVal}, x - y = ${xVal - yVal}. x = ?`,
+            options: opt.options, answer: opt.answer,
+            explain: `1-qadam: 2x = ${2 * xVal}.\n2-qadam: x = ${xVal}.`
+          };
+        }
+
+        if (key === "area_perimeter") {
+          const a = rand(4, 10) + (idxNum % 3);
+          const b = rand(3, 8);
+          const ans = v === 0 ? a * b : 2 * (a + b);
+          const opt = makeOptions(ans);
+          return {
+            level, topic: topicName,
+            q: lang === "uz"
+              ? `Tomonlari ${a} va ${b} to‘g‘ri to‘rtburchak ${v === 0 ? "yuzi" : "perimetri"}?`
+              : `${v === 0 ? "Площадь" : "Периметр"} прямоугольника ${a}×${b}?`,
+            options: opt.options, answer: opt.answer,
+            explain: `1-qadam: Formula qo‘llaniladi.\n2-qadam: ${ans}.`
+          };
+        }
+
+        if (subject === "english") {
+          const bankEn = [
+            { q: "She ___ English every morning.", options: ["studies", "study", "studying", "studied"], answer: 0, explain: "1-qadam: every morning -> Present Simple.\n2-qadam: studies." },
+            { q: "They ___ a movie yesterday.", options: ["watched", "watch", "watching", "have watched"], answer: 0, explain: "1-qadam: yesterday -> Past Simple.\n2-qadam: watched." }
+          ];
+          return Object.assign({ level, topic: topicName }, bankEn[(v + vOff) % bankEn.length]);
+        }
+
+        const a = rand(2, 8);
+        const x = rand(3, 12) + (idxNum % 4);
+        const b = rand(2, 10);
+        const c = a * x + b;
+        const opt = makeOptions(x);
+        return {
+          level, topic: topicName,
+          q: lang === "uz" ? `${a}x + ${b} = ${c} => x = ?` : `Решите ${a}x + ${b} = ${c}.`,
+          options: opt.options, answer: opt.answer,
+          explain: `1-qadam: ${a}x = ${c - b}.\n2-qadam: x = ${x}.`
+        };
+      }
+
+      function createGradeQuestion(grade, idx) {
+        uniqueSeed += 13;
+        const seed = grade * 131 + idx * 29 + uniqueSeed;
+        const r = (min, max) => min + ((seed * 17 + idx * 19) % (max - min + 1));
+
+        const buildOpts = (correctVal, maxBound) => {
+          const ansNum = Number(correctVal);
+          const set = new Set([String(ansNum)]);
+          const cands = [ansNum + 1, ansNum - 1, ansNum + 2];
+          for (let i = 0; i < cands.length && set.size < 4; i++) {
+            const val = cands[i];
+            if (val >= 0 && val !== ansNum && (!maxBound || val <= maxBound)) {
+              set.add(String(val));
+            }
+          }
+          let stepVal = 1;
+          while (set.size < 4) {
+            const extra = ansNum + stepVal;
+            if (extra >= 0 && extra !== ansNum) set.add(String(extra));
+            stepVal++;
+          }
+          const arr = Array.from(set);
+          const shift = seed % 4;
+          for (let s = 0; s < shift; s++) arr.push(arr.shift());
+          return { options: arr, answer: arr.indexOf(String(ansNum)) };
+        };
+
+        const pattern = idx % 4;
+
+        if (grade === 1) {
+          if (pattern === 0) {
+            const a = r(1, 7);
+            const b = r(1, 10 - a);
+            const ans = a + b;
+            const opt = buildOpts(ans, 15);
+            return { kind: "Qo‘shish", q: `${a} + ${b} = ?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${a} va ${b} ni qo‘shamiz.\n2-qadam: Javob = ${ans}.` };
+          }
+          if (pattern === 1) {
+            const total = r(5, 10);
+            const sub = r(1, total - 1);
+            const ans = total - sub;
+            const opt = buildOpts(ans, 12);
+            return { kind: "Ayirish", q: `${total} - ${sub} = ?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${total} dan ${sub} ni ayiramiz.\n2-qadam: Javob = ${ans}.` };
+          }
+          if (pattern === 2) {
+            const a = r(2, 6);
+            const miss = r(1, 9 - a);
+            const sum = a + miss;
+            const opt = buildOpts(miss, 10);
+            return { kind: "Bo‘sh katak", q: `${a} + ? = ${sum}`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${sum} ga yetish uchun ${a} ga necha qo‘shish kerak?\n2-qadam: ${miss}.` };
+          }
+          const base = r(3, 8);
+          const diff = r(1, 3);
+          const ans = base + diff;
+          const opt = buildOpts(ans, 15);
+          return { kind: "Taqqoslash", q: `${base} sonidan ${diff} ta katta son qaysi?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${base} + ${diff}.\n2-qadam: Javob = ${ans}.` };
+        }
+
+        if (grade === 2) {
+          if (pattern === 0) {
+            const a = r(2, 5);
+            const b = r(2, 6);
+            const ans = a * b;
+            const opt = buildOpts(ans, 35);
+            return { kind: "Karra", q: `${a} × ${b} = ?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${a} ni ${b} marta qo‘shamiz.\n2-qadam: Javob = ${ans}.` };
+          }
+          if (pattern === 1) {
+            const a = r(14, 45);
+            const b = r(10, 25);
+            const ans = a + b;
+            const opt = buildOpts(ans, 90);
+            return { kind: "Qo‘shish", q: `${a} + ${b} = ?`, options: opt.options, answer: opt.answer, explain: `1-qadam: O‘nlik va birliklarni qo‘shamiz.\n2-qadam: Javob = ${ans}.` };
+          }
+          if (pattern === 2) {
+            const x = r(4, 15);
+            const b = r(5, 12);
+            const sum = x + b;
+            const opt = buildOpts(x, 30);
+            return { kind: "Bo‘sh katak", q: `? + ${b} = ${sum}`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${sum} - ${b} ni hisoblaymiz.\n2-qadam: Javob = ${x}.` };
+          }
+          const qalam = r(4, 9);
+          const qushimcha = r(3, 8);
+          const ans = qalam + qushimcha;
+          const opt = buildOpts(ans, 25);
+          return { kind: "Matnli masala", q: `Qutida ${qalam} ta qalam bor edi, yana ${qushimcha} ta qo‘shildi. Jami nechta qalam bo‘ldi?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${qalam} + ${qushimcha}.\n2-qadam: Jami ${ans} ta qalam.` };
+        }
+
+        if (grade === 3) {
+          if (pattern === 0) {
+            const x = r(4, 16);
+            const b = r(5, 14);
+            const sum = x + b;
+            const opt = buildOpts(x, 35);
+            return { kind: "Tenglama", q: `x + ${b} = ${sum} tenglamadan x ni toping.`, options: opt.options, answer: opt.answer, explain: `1-qadam: x = ${sum} - ${b}.\n2-qadam: x = ${x}.` };
+          }
+          if (pattern === 1) {
+            const b = r(2, 9);
+            const ans = r(3, 9);
+            const prod = b * ans;
+            const opt = buildOpts(ans, 20);
+            return { kind: "Bo‘lish", q: `${prod} : ${b} = ?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${b} ga ko‘paytirganda ${prod} beradigan son.\n2-qadam: Javob = ${ans}.` };
+          }
+          if (pattern === 2) {
+            const a = r(3, 8);
+            const b = r(2, 6);
+            const ans = 2 * (a + b);
+            const opt = buildOpts(ans, 40);
+            return { kind: "Perimetr", q: `Tomonlari ${a} sm va ${b} sm bo‘lgan to‘g‘ri to‘rtburchak perimetri?`, options: opt.options, answer: opt.answer, explain: `1-qadam: P = 2 × (${a} + ${b}).\n2-qadam: P = ${ans} sm.` };
+          }
+          const daftar = r(3, 7);
+          const narx = r(2, 5);
+          const ans = daftar * narx;
+          const opt = buildOpts(ans, 45);
+          return { kind: "Matnli masala", q: `Har biri ${narx} ming so‘mdan ${daftar} ta daftar qancha turadi?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${daftar} × ${narx}.\n2-qadam: ${ans} ming so‘m.` };
+        }
+
+        if (pattern === 0) {
+          const a = r(120, 420);
+          const b = r(80, 260);
+          const ans = a + b;
+          const opt = buildOpts(ans, 900);
+          return { kind: "Qo‘shish", q: `${a} + ${b} = ?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${a} va ${b} ni qo‘shamiz.\n2-qadam: Javob = ${ans}.` };
+        }
+        if (pattern === 1) {
+          const x = r(12, 35);
+          const mult = r(2, 5);
+          const ans = x * mult;
+          const opt = buildOpts(ans, 200);
+          return { kind: "Ko‘paytirish", q: `${x} × ${mult} = ?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${x} × ${mult}.\n2-qadam: Javob = ${ans}.` };
+        }
+        if (pattern === 2) {
+          const a = r(25, 60);
+          const b = r(8, 20);
+          const c = r(5, 15);
+          const ans = a + b - c;
+          const opt = buildOpts(ans, 120);
+          return { kind: "Amallar tartibi", q: `(${a} + ${b}) - ${c} = ?`, options: opt.options, answer: opt.answer, explain: `1-qadam: Qavs ichida ${a + b}.\n2-qadam: ${a + b} - ${c} = ${ans}.` };
+        }
+        const total = r(120, 300);
+        const spent = r(30, 90);
+        const ans = total - spent;
+        const opt = buildOpts(ans, 350);
+        return { kind: "Matnli masala", q: `Kitobda ${total} bet bor. O‘quvchi ${spent} bet o‘qidi. Necha bet o‘qilmay qoldi?`, options: opt.options, answer: opt.answer, explain: `1-qadam: ${total} - ${spent}.\n2-qadam: ${ans} bet.` };
+      }
+
+      function buildKidsQuestions(grade, count, hwTitle, appendMode) {
+        currentGrade = grade;
+        if (!appendMode) {
+          kidsQuestions = [];
+          kidsIndex = 0;
+          kidsScore = 0;
+          hwStartTime = Date.now();
+          Object.keys(kidsAnswered).forEach((k) => delete kidsAnswered[k]);
+        }
+        const startIdx = kidsQuestions.length;
+        for (let i = 0; i < count; i++) {
+          kidsQuestions.push(createGradeQuestion(grade, startIdx + i + 1));
+        }
+
+        document.querySelectorAll(".grade-tab").forEach((btn) => {
+          const g = parseInt(btn.getAttribute("data-grade"), 10);
+          btn.className = g === grade
+            ? "grade-tab px-3 py-1.5 rounded-lg bg-sky-700 text-white"
+            : "grade-tab px-3 py-1.5 rounded-lg text-sky-900 hover:bg-white";
+        });
+
+        document.getElementById("kidsGradeLabel").textContent = `${grade}-SINF`;
+        document.getElementById("kidsHwBanner").textContent = hwTitle ? `• Uyga vazifa: ${hwTitle}` : "";
+        renderKidsQuestion();
+      }
+
+      function renderKidsQuestion() {
+        const item = kidsQuestions[kidsIndex] || createGradeQuestion(currentGrade, 1);
+        const ansObj = kidsAnswered[kidsIndex];
+
+        document.getElementById("kidsKindBadge").textContent = item.kind || "Misol";
+        document.getElementById("kidsProgressText").textContent = `${kidsIndex + 1} / ${kidsQuestions.length}`;
+        document.getElementById("kidsScoreText").textContent = String(kidsScore);
+        document.getElementById("kidsQuestionText").textContent = item.q;
+
+        const fb = document.getElementById("kidsFeedbackBox");
+        if (ansObj) {
+          fb.classList.remove("hidden");
+          fb.className = ansObj.isCorrect
+            ? "p-3.5 rounded-xl text-sm font-medium bg-teal-50 text-teal-950 border border-teal-200 whitespace-pre-line"
+            : "p-3.5 rounded-xl text-sm font-medium bg-amber-50 text-amber-950 border border-amber-200 whitespace-pre-line";
+          fb.textContent = ansObj.isCorrect
+            ? `Barakalla! To‘g‘ri javob.\n${item.explain}`
+            : `Yaxshi urinish! To‘g‘ri javob: ${item.options[item.answer]}\n${item.explain}`;
+        } else {
+          fb.classList.add("hidden");
+        }
+
+        const box = document.getElementById("kidsOptionsBox");
+        box.innerHTML = "";
+        item.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          let cls = "p-4 rounded-xl text-left text-sm font-bold flex items-center gap-3 ";
+          if (ansObj) {
+            if (idx === item.answer) cls += "border-2 border-teal-500 bg-teal-50 text-teal-950";
+            else if (idx === ansObj.selectedIdx && !ansObj.isCorrect) cls += "border-2 border-rose-400 bg-rose-50 text-rose-950";
+            else cls += "border border-sky-100 bg-sky-50/50 text-slate-400";
+          } else {
+            cls += "im-kids-option";
+          }
+          btn.className = cls;
+          btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 flex items-center justify-center text-xs">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+          btn.addEventListener("click", () => {
+            if (kidsAnswered[kidsIndex]) return;
+            const isCorrect = idx === item.answer;
+            kidsAnswered[kidsIndex] = { selectedIdx: idx, isCorrect };
+            solvedCount++;
+            if (isCorrect) {
+              kidsScore += 10;
+              score += 10;
+              correctCount++;
+              currentStreak++;
+            } else {
+              currentStreak = 0;
+            }
+            persistStats();
+            updateStatsUI();
+
+            if (activeHomework && Object.keys(kidsAnswered).length >= kidsQuestions.length) {
+              const totalRight = Object.values(kidsAnswered).filter((x) => x.isCorrect).length;
+              const secSpent = Math.max(1, Math.round((Date.now() - hwStartTime) / 1000));
+              activeHomework.completed = true;
+              document.getElementById("homeworkStatusBadge").textContent = `Bajarildi: ${totalRight}/${kidsQuestions.length} • ${kidsScore} ball • ${secSpent}s`;
+              document.getElementById("homeworkStatusBadge").className = "text-xs font-bold px-2.5 py-0.5 rounded-lg bg-teal-100 border border-teal-300 text-teal-900";
+            }
+
+            renderKidsQuestion();
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function pickNonRepeatingNumber(minVal, maxVal, prevNum) {
+        let candidate = minVal + Math.floor(Math.random() * (maxVal - minVal + 1));
+        let guard = 0;
+        while (candidate === prevNum && guard < 15) {
+          candidate = minVal + Math.floor(Math.random() * (maxVal - minVal + 1));
+          guard++;
+        }
+        return candidate;
+      }
+
+      function getDigitRange(digitMode, stepIndex) {
+        if (digitMode === "2") return { min: 10, max: 45 };
+        if (digitMode === "3") return { min: 100, max: 350 };
+        if (digitMode === "mixed") {
+          const cycle = stepIndex % 3;
+          if (cycle === 0) return { min: 2, max: 9 };
+          if (cycle === 1) return { min: 10, max: 35 };
+          return { min: 100, max: 250 };
+        }
+        return { min: 1, max: 9 };
+      }
+
+      function playFlashSequence(cards, speedMs) {
+        clearInterval(mentalFlashTimer);
+        document.getElementById("mentalFeedbackBox").classList.add("hidden");
+        document.getElementById("mentalAnswerInput").value = "";
+        document.getElementById("mentalSequenceHint").textContent = "";
+
+        const displayEl = document.getElementById("mentalFlashDisplay");
+        const statusEl = document.getElementById("mentalStatusLabel");
+
+        const showCardAt = (idx) => {
+          playTickSound();
+          statusEl.textContent = `KARTA ${idx + 1} / ${cards.length}`;
+          displayEl.classList.remove("flash-card-anim");
+          void displayEl.offsetWidth;
+          displayEl.textContent = cards[idx];
+          displayEl.classList.add("flash-card-anim");
+        };
+
+        let stepIdx = 0;
+        showCardAt(0);
+
+        mentalFlashTimer = setInterval(() => {
+          stepIdx++;
+          if (stepIdx < cards.length) {
+            showCardAt(stepIdx);
+          } else {
+            clearInterval(mentalFlashTimer);
+            statusEl.textContent = "JAVOBNI KIRITING";
+            displayEl.classList.remove("flash-card-anim");
+            void displayEl.offsetWidth;
+            displayEl.textContent = "= ?";
+            displayEl.classList.add("flash-card-anim");
+            document.getElementById("mentalAnswerInput").focus();
+          }
+        }, speedMs);
+      }
+
+      function startMentalFlashcard(replayExisting) {
+        const speedMs = parseInt(document.getElementById("mentalSpeedSelect").value, 10) || 720;
+
+        if (replayExisting && lastMentalCards.length > 0) {
+          playFlashSequence(lastMentalCards, speedMs);
+          return;
+        }
+
+        const opMode = document.getElementById("mentalOpModeSelect").value;
+        const digitMode = document.getElementById("mentalDigitsSelect").value;
+        const steps = parseInt(document.getElementById("mentalStepsSelect").value, 10) || 5;
+
+        const r0 = getDigitRange(digitMode, 0);
+        let running = pickNonRepeatingNumber(r0.min, r0.max, -999999);
+
+        if (opMode === "sub") {
+          const baseBoost = digitMode === "1" ? 18 : digitMode === "2" ? 80 : 450;
+          running += baseBoost;
+        }
+
+        const cards = [String(running)];
+        let prevOp = "init";
+        let prevVal = running;
+
+        for (let i = 1; i < steps; i++) {
+          const rng = getDigitRange(digitMode, i);
+          let val = pickNonRepeatingNumber(rng.min, rng.max, prevVal);
+          let op = "+";
+
+          if (opMode === "add") {
+            op = "+";
+          } else if (opMode === "sub") {
+            op = running > val + 1 ? "-" : "+";
+          } else {
+            if (running > val + 5 && Math.random() < 0.45) {
+              op = "-";
+            }
+          }
+
+          if (op === prevOp && val === prevVal) {
+            val = pickNonRepeatingNumber(rng.min, rng.max, prevVal);
+          }
+
+          if (op === "-") {
+            running -= val;
+            cards.push(`- ${val}`);
+          } else {
+            running += val;
+            cards.push(`+ ${val}`);
+          }
+
+          prevOp = op;
+          prevVal = val;
+        }
+
+        lastMentalCards = cards;
+        mentalExpectedAnswer = running;
+        mentalSequenceText = cards.join("  ");
+        playFlashSequence(cards, speedMs);
+      }
+
+      function printKidsHomeworkSheet() {
+        const title = (document.getElementById("hwTitleInput").value || "").trim() || `${currentGrade}-sinf uyga vazifa varaqasi`;
+        const printEl = document.getElementById("kidsPrintSheet");
+        printEl.classList.remove("hidden");
+        printEl.innerHTML = `
+          <div class="border-b-2 border-sky-900 pb-2.5 space-y-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-700">${BRAND_NAME} • ${currentGrade}-SINF UYGA VAZIFA</div>
+            <h3 class="font-bold text-base text-slate-900">${title}</h3>
+            <div class="text-xs text-slate-700">O‘quvchi F.I.Sh.: ___________________________   Sana: _______________</div>
+          </div>
+          <ol class="space-y-2.5 list-decimal pl-5 pt-2 text-xs">
+            ${kidsQuestions.map((q) => `<li><span class="font-semibold">${q.q}</span> — Javob: ___________</li>`).join("")}
+          </ol>
+        `;
+        window.print();
+      }
+
+      function generateProblemsChunked(list, count, subject, level, lang, topicStr) {
+        let added = 0;
+        function step() {
+          const batch = Math.min(10, count - added);
+          for (let i = 0; i < batch; i++) {
+            list.push(createSingleGeneratedProblem(subject, level, lang, added + i + 1, topicStr, 0));
+          }
+          added += batch;
+          if (added < count) setTimeout(step, 0);
+          else renderQuestion();
+        }
+        step();
+      }
+
+      function renderQuestion() {
+        document.getElementById("resultCard").classList.add("hidden");
+        document.getElementById("quizCard").classList.remove("hidden");
+
+        const item = getActiveQuestion();
+        const hist = answerHistory[getHistoryKey()];
+        const isFlagged = !!flaggedQuestions[getHistoryKey()];
+
+        if (modeType === "mock") {
+          document.getElementById("modeBadge").textContent = "MOCK";
+          document.getElementById("timerBadge").classList.remove("hidden");
+          document.getElementById("questionCounter").textContent = `Savol ${modeIndex + 1} / ${modeQuestions.length}`;
+        } else if (modeType === "blitz") {
+          document.getElementById("modeBadge").textContent = "60s BLITZ";
+          document.getElementById("timerBadge").classList.remove("hidden");
+          document.getElementById("questionCounter").textContent = `Savol ${modeIndex + 1}`;
+        } else if (isMistakesReviewMode) {
+          document.getElementById("modeBadge").textContent = "XATOLAR";
+          document.getElementById("timerBadge").classList.add("hidden");
+          document.getElementById("questionCounter").textContent = `Xato ${currentIndex + 1} / ${mistakesList.length}`;
+        } else {
+          const list = getActiveList();
+          document.getElementById("modeBadge").textContent = "MASHQ";
+          document.getElementById("timerBadge").classList.add("hidden");
+          document.getElementById("questionCounter").textContent = `Savol ${currentIndex + 1} / ${list.length}`;
+        }
+
+        document.getElementById("levelBadge").textContent = levelLabels[currentLang][item.level || currentLevel];
+        document.getElementById("topicIndicator").textContent = `Mavzu: ${item.topic || "Umumiy"} • ${subjectLabels[currentLang][currentSubject]}`;
+        document.getElementById("questionText").textContent = item.q;
+
+        const flagBtn = document.getElementById("flagQuestionBtn");
+        flagBtn.textContent = isFlagged ? "Belgilangan ★" : "Belgilash";
+        flagBtn.className = isFlagged
+          ? "text-[11px] font-bold px-2 py-0.5 rounded-md border border-amber-400 bg-amber-100 text-amber-900"
+          : "text-[11px] font-semibold px-2 py-0.5 rounded-md border border-sky-200 bg-white text-sky-800";
+
+        const feedback = document.getElementById("feedbackBox");
+        if (hist) {
+          feedback.classList.remove("hidden");
+          feedback.className = hist.isCorrect
+            ? "mt-5 p-4 rounded-xl text-xs sm:text-sm bg-teal-50 text-teal-950 border border-teal-200 whitespace-pre-line"
+            : "mt-5 p-4 rounded-xl text-xs sm:text-sm bg-rose-50 text-rose-950 border border-rose-200 whitespace-pre-line";
+          feedback.textContent = hist.isCorrect
+            ? `To‘g‘ri javob! (+10 ball)\n${item.explain}`
+            : `Xato javob. To‘g‘ri javob: ${item.options[item.answer]}\n${item.explain}`;
+        } else {
+          feedback.classList.add("hidden");
+        }
+
+        const container = document.getElementById("optionsContainer");
+        container.innerHTML = "";
+        item.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          let cls = "w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-3 ";
+          if (hist) {
+            if (idx === item.answer) cls += "border-teal-500 bg-teal-50 text-teal-950 font-semibold";
+            else if (idx === hist.selectedIdx && !hist.isCorrect) cls += "border-rose-500 bg-rose-50 text-rose-950";
+            else cls += "border-sky-100 bg-sky-50/50 text-slate-500";
+          } else {
+            cls += "border-sky-200 bg-white hover:border-sky-700 hover:bg-sky-50/50 text-slate-800";
+          }
+          btn.className = cls;
+          btn.innerHTML = `<span class="w-6 h-6 rounded-md border border-sky-200 bg-sky-50 text-sky-900 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+          btn.addEventListener("click", () => checkAnswer(idx));
+          container.appendChild(btn);
+        });
+
+        renderQuestionGridNavigator();
+      }
+
+      function checkAnswer(idx) {
+        const key = getHistoryKey();
+        if (answerHistory[key]) return;
+        const item = getActiveQuestion();
+        const isCorrect = idx === item.answer;
+        answerHistory[key] = { selectedIdx: idx, isCorrect };
+        solvedCount++;
+
+        if (isCorrect) {
+          score += modeType === "blitz" ? 15 : 10;
+          correctCount++;
+          currentStreak++;
+          modeCorrectCount++;
+        } else {
+          currentStreak = 0;
+          if (!mistakesList.some((m) => m.q === item.q)) mistakesList.push(Object.assign({}, item));
+          addChatMessage("ai", `Savol: ${item.q}\n\n${item.explain}`);
+          speakText(item.explain);
+        }
+
+        persistStats();
+        updateStatsUI();
+        renderQuestion();
+      }
+
+      function nextQuestion() {
+        if (modeType === "mock") {
+          if (modeIndex + 1 < modeQuestions.length) { modeIndex++; renderQuestion(); }
+          else finishTimedMode();
+          return;
+        }
+        if (modeType === "blitz") {
+          modeIndex++;
+          if (modeIndex >= modeQuestions.length) {
+            modeQuestions.push(createSingleGeneratedProblem(currentSubject, currentLevel, currentLang, modeIndex + 1, "", 0));
+          }
+          renderQuestion();
+          return;
+        }
+        if (isMistakesReviewMode) {
+          if (currentIndex + 1 < mistakesList.length) { currentIndex++; renderQuestion(); }
+          return;
+        }
+        const list = getActiveList();
+        if (currentIndex + 1 >= list.length) {
+          list.push(createSingleGeneratedProblem(currentSubject, currentLevel, currentLang, uniqueSeed++, "", 0));
+        }
+        currentIndex++;
+        renderQuestion();
+      }
+
+      function prevQuestion() {
+        if (modeType !== "practice") { if (modeIndex > 0) { modeIndex--; renderQuestion(); } return; }
+        if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+      }
+
+      function solveCustomMath(rawInput) {
+        const text = rawInput.trim();
+        const norm = text.replace(/²/g, "^2").replace(/×/g, "*").replace(/÷/g, "/").replace(/,/g, ".").replace(/\s+/g, "");
+
+        const quad = norm.match(/^([+-]?\d*)x\^2([+-]\d*x)?([+-]\d+)?=0$/i);
+        if (quad) {
+          const a = !quad[1] || quad[1] === "+" ? 1 : quad[1] === "-" ? -1 : parseFloat(quad[1]);
+          let b = 0;
+          if (quad[2]) {
+            const bs = quad[2].replace(/x/i, "");
+            b = !bs || bs === "+" ? 1 : bs === "-" ? -1 : parseFloat(bs);
+          }
+          const c = quad[3] ? parseFloat(quad[3]) : 0;
+          const D = b * b - 4 * a * c;
+          if (D > 0) {
+            const x1 = (-b - Math.sqrt(D)) / (2 * a);
+            const x2 = (-b + Math.sqrt(D)) / (2 * a);
+            return `0 dan yechish (${text}):\n1-qadam: D = ${D} > 0.\n2-qadam: x₁ = ${Number(x1.toFixed(4))}, x₂ = ${Number(x2.toFixed(4))}.`;
+          }
+          if (D === 0) return `0 dan yechish (${text}):\n1-qadam: D = 0.\n2-qadam: x = ${Number((-b / (2 * a)).toFixed(4))}.`;
+          return `0 dan yechish (${text}):\n1-qadam: D = ${D} < 0 — haqiqiy ildiz yo‘q.`;
+        }
+
+        const lin = norm.match(/^([+-]?\d*)x([+-]\d+)?=([+-]?\d+)$/i);
+        if (lin) {
+          const a = !lin[1] || lin[1] === "+" ? 1 : lin[1] === "-" ? -1 : parseFloat(lin[1]);
+          const b = lin[2] ? parseFloat(lin[2]) : 0;
+          const c = parseFloat(lin[3]);
+          if (a !== 0) return `0 dan yechish (${text}):\n1-qadam: ${a}x = ${c - b}.\n2-qadam: x = ${Number(((c - b) / a).toFixed(4))}.`;
+        }
+
+        if (/^[0-9+\-*/().]+$/.test(norm) && /[0-9]/.test(norm)) {
+          try {
+            const val = Function(`"use strict"; return (${norm});`)();
+            if (typeof val === "number" && Number.isFinite(val)) {
+              return `0 dan hisoblash (${text}):\n1-qadam: Amallar tartibi bo‘yicha hisoblanadi.\n2-qadam: Javob = ${Number(val.toFixed(6))}.`;
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      async function callGeminiIfAvailable(prompt) {
+        if (!geminiApiKey) return null;
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `0 dan 1-qadam, 2-qadam ko‘rinishida sodda tushuntiring: ${prompt}` }] }] })
+          });
+          const data = await res.json();
+          return data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]
+            ? data.candidates[0].content.parts[0].text
+            : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getTopicsArray() {
+        const raw = (document.getElementById("customTopicInput").value || "").trim();
+        if (!raw) return [""];
+        const parts = raw.split(",").map((s) => s.trim()).filter(Boolean);
+        return parts.length ? parts : [""];
+      }
+
+      function renderPrintSheetHTML() {
+        const container = document.getElementById("printableContent");
+        const orgName = (document.getElementById("orgNameInput").value || "").trim() || BRAND_NAME;
+
+        container.className = isCompactSheet
+          ? "sheet-compact im-surface rounded-2xl p-5 space-y-3 text-slate-900"
+          : "im-surface rounded-2xl p-6 space-y-4 text-sm text-slate-900";
+
+        document.getElementById("variantABtn").className = currentVariantLabel === "A"
+          ? "px-3 py-1.5 text-xs font-bold bg-sky-700 text-white rounded-xl"
+          : "im-btn-secondary px-3 py-1.5 text-xs font-bold rounded-xl";
+        document.getElementById("variantBBtn").className = currentVariantLabel === "B"
+          ? "px-3 py-1.5 text-xs font-bold bg-sky-700 text-white rounded-xl"
+          : "im-btn-secondary px-3 py-1.5 text-xs font-bold rounded-xl";
+
+        let html = `
+          <div class="border-b-2 border-sky-900 pb-2.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-sky-700">${orgName}</span>
+              <span class="text-xs font-bold border border-sky-800 text-sky-900 px-2 py-0.5 rounded-lg">${currentVariantLabel} Variant (${currentVariantCode})</span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">${subjectLabels[currentLang][currentSubject]} — Nazorat Varaqasi (${currentPrintSheet.length} ta)</h3>
+            <p class="text-[11px] text-slate-600">${currentPrintSummary}</p>
+            <div class="text-[11px] text-slate-700">F.I.Sh.: ___________________________   Sana: _______________</div>
+          </div>
+          <ol class="sheet-questions space-y-3 list-decimal pl-5">
+        `;
+
+        currentPrintSheet.forEach((qItem) => {
+          html += `
+            <li class="sheet-item">
+              <div class="font-semibold">${qItem.q}</div>
+              <div class="sheet-opts grid grid-cols-2 gap-x-4 gap-y-0.5 mt-1">
+                <span>A) ${qItem.options[0]}</span>
+                <span>B) ${qItem.options[1]}</span>
+                <span>C) ${qItem.options[2]}</span>
+                <span>D) ${qItem.options[3]}</span>
+              </div>
+            </li>
+          `;
+        });
+
+        html += `</ol>`;
+
+        if (showPrintAnswerKey) {
+          html += `
+            <div class="answer-key-page">
+              <h4 class="font-bold text-sm text-slate-900 mb-2">${orgName} — Javoblar Kaliti (${currentVariantLabel} Variant • ${currentVariantCode})</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
+                ${currentPrintSheet.map((qItem, idx) => `<div class="p-1 border border-sky-200 rounded-lg bg-sky-50"><strong>${idx + 1}.</strong> ${String.fromCharCode(65 + qItem.answer)}) ${qItem.options[qItem.answer]}</div>`).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = html;
+        document.getElementById("toggleKeyBtn").textContent = showPrintAnswerKey ? "Kalit: Yoqiq" : "Kalit: Yashirilgan";
+      }
+
+      function applyPrintCount(customCount, variantChar) {
+        currentVariantLabel = variantChar || "A";
+        const vOff = currentVariantLabel === "B" ? 2 : 0;
+        const topics = getTopicsArray();
+        const count = Math.min(150, Math.max(1, customCount || currentPrintSheet.length || 40));
+        const sheet = [];
+        const seenQ = new Set();
+
+        let guard = 0;
+        for (let i = 1; i <= count; i++) {
+          const t = topics[(i - 1 + vOff) % topics.length];
+          let cand = Object.assign({}, createSingleGeneratedProblem(currentSubject, currentLevel, currentLang, i + guard, t, vOff));
+          let subGuard = 0;
+          while (seenQ.has(cand.q) && subGuard < 10) {
+            guard++;
+            subGuard++;
+            cand = Object.assign({}, createSingleGeneratedProblem(currentSubject, currentLevel, currentLang, i + guard, t, vOff));
+          }
+          seenQ.add(cand.q);
+          sheet.push(cand);
+        }
+
+        currentPrintSheet = sheet;
+        currentVariantCode = `IM-${currentVariantLabel}-` + Math.floor(100 + Math.random() * 900);
+        currentPrintSummary = `${count} ta savol • ${currentVariantLabel} Variant${topics[0] ? " • Mavzular: " + topics.join(", ") : ""}`;
+        isCompactSheet = count >= 20;
+        renderPrintSheetHTML();
+      }
+
+      function startMockExam() {
+        switchSection("test");
+        clearInterval(timerInterval);
+        modeType = "mock";
+        isMistakesReviewMode = false;
+        modeIndex = 0;
+        modeCorrectCount = 0;
+        timerSeconds = 0;
+
+        const bank = questionBank[currentLang];
+        modeQuestions = [
+          Object.assign({}, bank.math.easy[0], { level: "easy" }),
+          Object.assign({}, bank.math.medium[0], { level: "medium" }),
+          Object.assign({}, bank.english.easy[0], { level: "easy" }),
+          Object.assign({}, bank.english.medium[0], { level: "medium" }),
+          Object.assign({}, bank.sat.medium[0], { level: "medium" }),
+          Object.assign({}, bank.sat.hard[0], { level: "hard" })
+        ];
+
+        const updateClock = () => {
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+          const s = String(timerSeconds % 60).padStart(2, "0");
+          document.getElementById("timerBadge").textContent = `${m}:${s}`;
+        };
+        updateClock();
+        timerInterval = setInterval(() => { timerSeconds++; updateClock(); }, 1000);
+        renderQuestion();
+      }
+
+      function startBlitzMode() {
+        switchSection("test");
+        clearInterval(timerInterval);
+        modeType = "blitz";
+        isMistakesReviewMode = false;
+        modeIndex = 0;
+        modeCorrectCount = 0;
+        timerSeconds = 60;
+        modeQuestions = [];
+        for (let i = 1; i <= 15; i++) {
+          modeQuestions.push(createSingleGeneratedProblem(currentSubject, currentLevel, currentLang, i, "", 0));
+        }
+
+        const updateBlitzClock = () => {
+          document.getElementById("timerBadge").textContent = `00:${String(Math.max(0, timerSeconds)).padStart(2, "0")}`;
+        };
+        updateBlitzClock();
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateBlitzClock();
+          if (timerSeconds <= 0) finishTimedMode();
+        }, 1000);
+        renderQuestion();
+      }
+
+      function finishTimedMode() {
+        clearInterval(timerInterval);
+        document.getElementById("quizCard").classList.add("hidden");
+        document.getElementById("resultCard").classList.remove("hidden");
+        if (modeType === "blitz") {
+          document.getElementById("gradeBadge").textContent = "BLITZ YAKUNI";
+          document.getElementById("resultSummary").textContent = `60 soniyalik Blitz yakunlandi! To‘g‘ri javoblar: ${modeCorrectCount} ta.`;
+        } else {
+          const total = modeQuestions.length;
+          const pct = Math.round((modeCorrectCount / total) * 100);
+          document.getElementById("gradeBadge").textContent = pct >= 80 ? "A+ DARAJA" : pct >= 60 ? "YAXSHI" : "MASHQ KERAK";
+          document.getElementById("resultSummary").textContent = `${BRAND_NAME} Mock natijasi: ${total} tadan ${modeCorrectCount} ta to‘g‘ri (${pct}%).`;
+        }
+      }
+
+      function exitSpecialMode() {
+        clearInterval(timerInterval);
+        modeType = "practice";
+        isMistakesReviewMode = false;
+        currentIndex = 0;
+        renderQuestion();
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        currentIndex = 0;
+        persistStats();
+        document.getElementById("lang-uz").className = lang === "uz" ? "px-2.5 py-1 rounded-lg bg-sky-700 text-white" : "px-2.5 py-1 rounded-lg text-sky-900 hover:bg-sky-100";
+        document.getElementById("lang-ru").className = lang === "ru" ? "px-2.5 py-1 rounded-lg bg-sky-700 text-white" : "px-2.5 py-1 rounded-lg text-sky-900 hover:bg-sky-100";
+        updateStatsUI();
+        updateControlStyles();
+        if (currentSection === "test") renderQuestion();
+      }
+
+      function bindEvents() {
+        ["home", "test", "solver", "print", "kids", "mental"].forEach((s) => {
+          document.getElementById("sec-" + s).addEventListener("click", () => switchSection(s));
+        });
+        document.querySelectorAll(".goto-btn").forEach((b) => {
+          b.addEventListener("click", () => switchSection(b.getAttribute("data-goto")));
+        });
+
+        document.getElementById("homeStartTestBtn").addEventListener("click", () => switchSection("test"));
+        document.getElementById("homeStartKidsBtn").addEventListener("click", () => switchSection("kids"));
+        document.getElementById("homeStartMentalBtn").addEventListener("click", () => switchSection("mental"));
+
+        document.getElementById("lang-uz").addEventListener("click", () => setLanguage("uz"));
+        document.getElementById("lang-ru").addEventListener("click", () => setLanguage("ru"));
+
+        ["math", "english", "sat"].forEach((subj) => {
+          document.getElementById("btn-" + subj).addEventListener("click", () => {
+            if (modeType !== "practice") exitSpecialMode();
+            isMistakesReviewMode = false;
+            currentSubject = subj;
+            currentIndex = 0;
+            updateControlStyles();
+            renderQuestion();
+          });
+        });
+
+        ["easy", "medium", "hard"].forEach((lvl) => {
+          document.getElementById("lvl-" + lvl).addEventListener("click", () => {
+            if (modeType !== "practice") exitSpecialMode();
+            isMistakesReviewMode = false;
+            currentLevel = lvl;
+            currentIndex = 0;
+            updateControlStyles();
+            renderQuestion();
+          });
+        });
+
+        document.getElementById("generateBulkBtn").addEventListener("click", () => {
+          if (modeType !== "practice") exitSpecialMode();
+          isMistakesReviewMode = false;
+          const count = parseInt(document.getElementById("bulkCountSelect").value, 10) || 30;
+          const list = getActiveList();
+          currentIndex = list.length;
+          generateProblemsChunked(list, count, currentSubject, currentLevel, currentLang, "");
+        });
+
+        document.getElementById("flagQuestionBtn").addEventListener("click", () => {
+          const k = getHistoryKey();
+          flaggedQuestions[k] = !flaggedQuestions[k];
+          renderQuestion();
+        });
+
+        document.getElementById("mistakesReviewBtn").addEventListener("click", () => {
+          if (!mistakesList.length) return;
+          if (modeType !== "practice") exitSpecialMode();
+          isMistakesReviewMode = true;
+          currentIndex = 0;
+          renderQuestion();
+        });
+
+        document.getElementById("resetStatsBtn").addEventListener("click", () => {
+          score = 0; solvedCount = 0; correctCount = 0; currentStreak = 0;
+          mistakesList.length = 0;
+          Object.keys(answerHistory).forEach((k) => delete answerHistory[k]);
+          Object.keys(flaggedQuestions).forEach((k) => delete flaggedQuestions[k]);
+          persistStats();
+          updateStatsUI();
+          renderQuestion();
+        });
+
+        document.getElementById("explainZeroBtn").addEventListener("click", async () => {
+          const item = getActiveQuestion();
+          switchSection("solver");
+          addChatMessage("user", `0 dan tushuntiring: ${item.q}`);
+          const aiText = await callGeminiIfAvailable(item.q);
+          const out = aiText || item.explain;
+          addChatMessage("ai", out);
+          speakText(out);
+        });
+
+        document.getElementById("nextQuestionBtn").addEventListener("click", nextQuestion);
+        document.getElementById("prevQuestionBtn").addEventListener("click", prevQuestion);
+        document.getElementById("mockBtn").addEventListener("click", startMockExam);
+        document.getElementById("blitzBtn").addEventListener("click", startBlitzMode);
+        document.getElementById("exitMockBtn").addEventListener("click", exitSpecialMode);
+        document.getElementById("retryMockBtn").addEventListener("click", () => {
+          if (modeType === "blitz") startBlitzMode();
+          else startMockExam();
+        });
+
+        const scratch = document.getElementById("scratchpadArea");
+        scratch.value = localStorage.getItem("ibrohimov_mock_scratch") || "";
+        scratch.addEventListener("input", () => localStorage.setItem("ibrohimov_mock_scratch", scratch.value));
+        document.getElementById("clearScratchBtn").addEventListener("click", () => {
+          scratch.value = "";
+          localStorage.setItem("ibrohimov_mock_scratch", "");
+        });
+
+        document.getElementById("ttsToggleBtn").addEventListener("click", () => {
+          speechEnabled = !speechEnabled;
+          document.getElementById("ttsToggleBtn").textContent = speechEnabled ? "RU Ovoz: Yoqiq" : "RU Ovoz: O‘chiq";
+        });
+
+        document.querySelectorAll(".sample-solve-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            document.getElementById("chatInput").value = b.getAttribute("data-expr") || "";
+            document.getElementById("chatForm").dispatchEvent(new Event("submit"));
+          });
+        });
+
+        document.getElementById("chatForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const inp = document.getElementById("chatInput");
+          const msg = inp.value.trim();
+          if (!msg) return;
+          addChatMessage("user", msg);
+          inp.value = "";
+          const localSol = solveCustomMath(msg);
+          if (localSol) { addChatMessage("ai", localSol); speakText(localSol); return; }
+          const aiSol = await callGeminiIfAvailable(msg);
+          if (aiSol) { addChatMessage("ai", aiSol); speakText(aiSol); return; }
+          addChatMessage("ai", `Misol yozing, masalan: "x^2 - 5x + 6 = 0" yoki "2*(3x + 4) - 10 = 18".`);
+        });
+
+        document.getElementById("quick40Btn").addEventListener("click", () => {
+          document.getElementById("customPrintCountInput").value = "40";
+          applyPrintCount(40, currentVariantLabel);
+        });
+        document.getElementById("variantABtn").addEventListener("click", () => {
+          applyPrintCount(currentPrintSheet.length || 40, "A");
+        });
+        document.getElementById("variantBBtn").addEventListener("click", () => {
+          applyPrintCount(currentPrintSheet.length || 40, "B");
+        });
+        document.getElementById("orgNameInput").addEventListener("input", () => {
+          if (currentPrintSheet.length) renderPrintSheetHTML();
+        });
+        document.getElementById("buildCustomSheetBtn").addEventListener("click", () => {
+          const inp = document.getElementById("customPrintCountInput");
+          const parsed = parseInt(inp.value, 10);
+          const count = !Number.isNaN(parsed) && parsed > 0 ? Math.min(150, parsed) : 40;
+          inp.value = String(count);
+          applyPrintCount(count, currentVariantLabel);
+        });
+        document.getElementById("toggleKeyBtn").addEventListener("click", () => {
+          showPrintAnswerKey = !showPrintAnswerKey;
+          renderPrintSheetHTML();
+        });
+        document.getElementById("doPrintBtn").addEventListener("click", () => window.print());
+
+        document.querySelectorAll(".topic-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const t = chip.getAttribute("data-topic") || "";
+            const inp = document.getElementById("customTopicInput");
+            const arr = inp.value.trim() ? inp.value.trim().split(",").map((s) => s.trim()).filter(Boolean) : [];
+            if (t && !arr.includes(t)) { arr.push(t); inp.value = arr.join(", "); }
+          });
+        });
+        document.getElementById("clearTopicsBtn").addEventListener("click", () => {
+          document.getElementById("customTopicInput").value = "";
+        });
+
+        document.getElementById("excelBtn").addEventListener("click", () => {
+          if (!currentPrintSheet.length) applyPrintCount(40, "A");
+          const rows = [["No", "Platforma", "Variant", "Fan", "Mavzu", "Savol", "A", "B", "C", "D", "Javob"]];
+          currentPrintSheet.forEach((q, idx) => {
+            rows.push([idx + 1, BRAND_NAME, `${currentVariantLabel} (${currentVariantCode})`, subjectLabels[currentLang][currentSubject], q.topic || "", q.q, q.options[0], q.options[1], q.options[2], q.options[3], `${String.fromCharCode(65 + q.answer)}) ${q.options[q.answer]}`]);
+          });
+          const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+          const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `ibrohimov_mock_${currentVariantLabel}_${currentPrintSheet.length}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        document.querySelectorAll(".grade-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const g = parseInt(btn.getAttribute("data-grade"), 10) || 1;
+            const count = parseInt(document.getElementById("hwCountSelect").value, 10) || 8;
+            buildKidsQuestions(g, count, activeHomework && activeHomework.grade === g ? activeHomework.title : "", false);
+          });
+        });
+
+        document.getElementById("kidsNewSetBtn").addEventListener("click", () => {
+          const count = parseInt(document.getElementById("hwCountSelect").value, 10) || 8;
+          buildKidsQuestions(currentGrade, count, activeHomework && activeHomework.grade === currentGrade ? activeHomework.title : "", false);
+        });
+
+        document.getElementById("kidsAdd5Btn").addEventListener("click", () => {
+          buildKidsQuestions(currentGrade, 5, activeHomework && activeHomework.grade === currentGrade ? activeHomework.title : "", true);
+        });
+
+        document.getElementById("assignHwBtn").addEventListener("click", () => {
+          const count = parseInt(document.getElementById("hwCountSelect").value, 10) || 8;
+          const title = (document.getElementById("hwTitleInput").value || "").trim() || `${currentGrade}-sinf uyga vazifa (${count} ta)`;
+          activeHomework = { grade: currentGrade, title, count, completed: false };
+          document.getElementById("homeworkStatusBadge").textContent = `Holat: Topshirildi (${currentGrade}-sinf)`;
+          document.getElementById("homeworkStatusBadge").className = "text-xs font-bold px-2.5 py-0.5 rounded-lg bg-sky-100 border border-sky-200 text-sky-900";
+          buildKidsQuestions(currentGrade, count, title, false);
+        });
+
+        document.getElementById("printHwBtn").addEventListener("click", printKidsHomeworkSheet);
+
+        document.getElementById("kidsPrevBtn").addEventListener("click", () => {
+          if (kidsIndex > 0) { kidsIndex--; renderKidsQuestion(); }
+        });
+        document.getElementById("kidsNextBtn").addEventListener("click", () => {
+          if (kidsIndex + 1 < kidsQuestions.length) { kidsIndex++; renderKidsQuestion(); }
+        });
+
+        document.getElementById("mentalTickBtn").addEventListener("click", () => {
+          mentalSoundEnabled = !mentalSoundEnabled;
+          document.getElementById("mentalTickBtn").textContent = mentalSoundEnabled ? "Signal: Yoqiq" : "Signal: O‘chiq";
+        });
+
+        document.getElementById("startMentalBtn").addEventListener("click", () => startMentalFlashcard(false));
+        document.getElementById("replayMentalBtn").addEventListener("click", () => startMentalFlashcard(true));
+
+        document.getElementById("mentalAnswerForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (mentalExpectedAnswer === null) return;
+          const rawAns = document.getElementById("mentalAnswerInput").value.trim();
+          if (rawAns === "") return;
+          const userVal = parseInt(rawAns, 10);
+          const fb = document.getElementById("mentalFeedbackBox");
+          fb.classList.remove("hidden");
+          solvedCount++;
+
+          if (userVal === mentalExpectedAnswer) {
+            mentalScore += 15;
+            mentalStreak++;
+            score += 15;
+            correctCount++;
+            currentStreak++;
+            fb.className = "p-4 rounded-xl text-sm font-medium bg-teal-50 text-teal-950 border border-teal-200 whitespace-pre-line";
+            fb.textContent = `To‘g‘ri! Javob: ${mentalExpectedAnswer} (+15 ball)\nKetma-ketlik: ${mentalSequenceText} = ${mentalExpectedAnswer}`;
+          } else {
+            mentalStreak = 0;
+            currentStreak = 0;
+            fb.className = "p-4 rounded-xl text-sm font-medium bg-amber-50 text-amber-950 border border-amber-200 whitespace-pre-line";
+            fb.textContent = `To‘g‘ri javob: ${mentalExpectedAnswer} edi.\nKetma-ketlik: ${mentalSequenceText} = ${mentalExpectedAnswer}`;
+          }
+
+          mentalExpectedAnswer = null;
+          document.getElementById("mentalScoreText").textContent = String(mentalScore);
+          document.getElementById("mentalStreakText").textContent = String(mentalStreak);
+          persistStats();
+          updateStatsUI();
+        });
+
+        document.getElementById("apiBtn").addEventListener("click", () => {
+          document.getElementById("apiKeyInput").value = geminiApiKey;
+          document.getElementById("settingsModal").classList.remove("hidden");
+        });
+        document.getElementById("closeSettingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.add("hidden"));
+        document.getElementById("cancelSettingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.add("hidden"));
+        document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+          geminiApiKey = document.getElementById("apiKeyInput").value.trim();
+          localStorage.setItem("smartmock_gemini_key", geminiApiKey);
+          updateStatsUI();
+          document.getElementById("settingsModal").classList.add("hidden");
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (currentSection !== "test") return;
+          const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+          if (tag === "input" || tag === "textarea" || tag === "select") return;
+          const k = e.key.toLowerCase();
+          if (k === "a" || k === "1") checkAnswer(0);
+          else if (k === "b" || k === "2") checkAnswer(1);
+          else if (k === "c" || k === "3") checkAnswer(2);
+          else if (k === "d" || k === "4") checkAnswer(3);
+          else if (k === "enter") { e.preventDefault(); nextQuestion(); }
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        bindEvents();
+        setLanguage(currentLang);
+        switchSection("home");
+        addChatMessage("ai", `${BRAND_NAME} 0 dan Yechuvchi tayyor. Misol yozing yoki testdan "0 dan tushuntirish" tugmasini bosing.`);
+      });
+    })();
+  </script>
+</body>
+</html>
